@@ -21,6 +21,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / '.env')
 
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY='django-insecure-k=eltr!)*(d@5wjy6(rawo%2)w9i4mi6sovp=+fuj#@%#e0@yu'
+
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG=True
+
+ALLOWED_HOSTS=['*']
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -85,6 +93,17 @@ DATABASES = {
         "NAME": BASE_DIR / "db.sqlite3",
     }
 }
+
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.postgresql",
+#         "NAME": "farmers_market",
+#         "USER": "postgres",
+#         "PASSWORD": "********",
+#         "HOST": "127.0.0.1",
+#         "PORT": "5432",
+#     }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
