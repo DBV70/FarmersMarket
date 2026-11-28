@@ -1,3 +1,4 @@
+from cloudinary.models import CloudinaryField
 from django.core.validators import MinValueValidator
 from django.db import models
 from FarmersMarket.producers.models import Producer
@@ -33,7 +34,7 @@ class Product(models.Model):
     quantity = models.PositiveIntegerField(default=0)
     unit = models.CharField(max_length=10, choices=UnitChoices.choices, default=UnitChoices.PCS)
     producer = models.ForeignKey(Producer, on_delete=models.CASCADE, related_name='products', blank=True, null=True)
-    image = models.ImageField(upload_to='products/', blank=True, null=True)
+    image = CloudinaryField('image', blank=True, null=True) #models.ImageField(upload_to='products/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     expiry_date = models.DateField(blank=True, null=True)
