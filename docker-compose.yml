@@ -1,0 +1,35 @@
+services:
+  web:
+    build: .
+    container_name: farmersmarket_web
+    restart: always
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn FarmersMarket.wsgi:application --bind 0.0.0.0:8000 --workers 3"
+    env_file:
+      - .env
+    environment:
+      DEBUG: "0"
+      SQLITE_PATH: /app/data/db.sqlite3
+    volumes:
+      - sqlite_data:/app/data
+      - static_volume:/app/staticfiles
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:latest
+    container_name: farmersmarket_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - static_volume:/app/staticfiles:ro
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+
+volumes:
+  sqlite_data:
+  static_volume:
